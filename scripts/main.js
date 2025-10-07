@@ -70,5 +70,44 @@ const departments = {
         ],
     }
 }
+// opdracht 1a
+console.log("De afdeling Sales heeft " + departments.sales.numberOfEmployees + " medewerkers.");
+// opdracht 1b
+console.log("Marketing is een leuke afdeling om te werken. " + departments.marketing.description);
+// opdracht 1c
+console.log("De afdeling Customer Service heeft " + departments["customer-service"].numberOfEmployees + " medewerkers.");
+// opdracht 1d
+console.log("Sales is een uitdagende afdeling om te werken als Verkoopmanager. " + departments.sales.jobs[1].description);
 
-console.log(departments);
+// opdracht 2a
+
+// const userInput = prompt('Over welke afdeling wil je meer informatie? Kies uit: [marketing / sales / customer-service]').toLowerCase();
+// console.log(userInput);
+
+// opdracht 2b en // opdracht 2c
+
+// switch (userInput) {
+//     case "marketing":
+//         console.log("Je koos " + userInput + ". " + departments.marketing.description);
+//         break;
+//     case "sales":
+//         console.log("Je koos " + userInput + ". " + departments.sales.description);
+//         break;
+//     case "customer-service":
+//         console.log("Je koos " + userInput + ". " + departments["customer-service"].description);
+//         break;
+//     default:
+//         console.error("Ongeldige keuze. Probeer het opnieuw door de pagina te verversen.");
+// }
+
+// opdracht 3a
+const userInput = prompt("Je koos marketing. Over welke functie wil je meer weten? Voer een getal tussen 0 en 3 in." +
+    " 0: " + [departments.marketing.jobs[0].title],
+    " 1: " + [departments.marketing.jobs[1].title],
+" 2: " + [departments.marketing.jobs[2].title],
+" 3: " + [departments.marketing.jobs[3].title],
+" 4: " + [departments.marketing.jobs[4].title]);
+
+console.log(departments.marketing.jobs[userInput].title);
+
+// opdracht 3b
