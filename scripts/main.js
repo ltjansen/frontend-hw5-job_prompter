@@ -65,26 +65,45 @@ const departments = {
             },
             {
                 title: "Customer Experience Manager",
-                description: "A Customer Experience Manager is verantwoordelijk voor het creëren en implementeren van strategieën om de algehele klantervaring te verbeteren. Ze analyseren klantinteracties, identificeren pijnpunten en ontwikkelen initiatieven om de klanttevredenheid en -loyaliteit te vergroten. Klantbelevingsmanagers werken samen met verschillende afdelingen om de klantgerichtheid van het bedrijf te verbeteren en klantgerichte processen en beleid te ontwikkelen."
+                description: "Een Customer Experience Manager is verantwoordelijk voor het creëren en implementeren van strategieën om de algehele klantervaring te verbeteren. Ze analyseren klantinteracties, identificeren pijnpunten en ontwikkelen initiatieven om de klanttevredenheid en -loyaliteit te vergroten. Klantbelevingsmanagers werken samen met verschillende afdelingen om de klantgerichtheid van het bedrijf te verbeteren en klantgerichte processen en beleid te ontwikkelen."
             }
         ],
     }
 }
-// opdracht 1a
-console.log("De afdeling Sales heeft " + departments.sales.numberOfEmployees + " medewerkers.");
-// opdracht 1b
-console.log("Marketing is een leuke afdeling om te werken. " + departments.marketing.description);
-// opdracht 1c
-console.log("De afdeling Customer Service heeft " + departments["customer-service"].numberOfEmployees + " medewerkers.");
-// opdracht 1d
-console.log("Sales is een uitdagende afdeling om te werken als Verkoopmanager. " + departments.sales.jobs[1].description);
+    // opdracht 1a
 
-// opdracht 2a
+// console.log("De afdeling Sales heeft " + departments.sales.numberOfEmployees + " medewerkers.");
 
-// const userInput = prompt('Over welke afdeling wil je meer informatie? Kies uit: [marketing / sales / customer-service]').toLowerCase();
-// console.log(userInput);
+    // opdracht 1b
 
-// opdracht 2b en // opdracht 2c
+// console.log("Marketing is een leuke afdeling om te werken. " + departments.marketing.description);
+
+    // opdracht 1c
+
+// console.log("De afdeling Customer Service heeft " + departments["customer-service"].numberOfEmployees + " medewerkers.");
+
+    // opdracht 1d
+
+// console.log("Sales is een uitdagende afdeling om te werken als Verkoopmanager. " + departments.sales.jobs[1].description);
+
+
+    // opdracht 2a
+
+const userInput = prompt('Over welke afdeling wil je meer informatie? \nKies uit: marketing / sales / customer-service').toLowerCase();
+
+// deze switch toegevoegd naar voorbeeld in opdracht 4c, zodat er ook bij deze 1e prompt een error kan verschijnen
+switch (userInput) {
+    case "marketing":
+    case "sales":
+    case "customer-service":
+        console.log(userInput);
+        break;
+    default:
+        console.error("Ongeldige keuze. Probeer het opnieuw door de pagina te verversen.");
+        document.getElementById('error-message').textContent = "Ongeldige keuze. Probeer het opnieuw door de pagina te verversen.";
+}
+
+    // opdracht 2b en opdracht 2c
 
 // switch (userInput) {
 //     case "marketing":
@@ -100,14 +119,98 @@ console.log("Sales is een uitdagende afdeling om te werken als Verkoopmanager. "
 //         console.error("Ongeldige keuze. Probeer het opnieuw door de pagina te verversen.");
 // }
 
-// opdracht 3a
-const userInput = prompt("Je koos marketing. Over welke functie wil je meer weten? Voer een getal tussen 0 en 3 in." +
-    " 0: " + [departments.marketing.jobs[0].title],
-    " 1: " + [departments.marketing.jobs[1].title],
-" 2: " + [departments.marketing.jobs[2].title],
-" 3: " + [departments.marketing.jobs[3].title],
-" 4: " + [departments.marketing.jobs[4].title]);
+    // opdracht 3a
 
-console.log(departments.marketing.jobs[userInput].title);
+// const userInput = prompt("Je koos marketing. Over welke functie wil je meer weten? Voer een getal tussen 0 en 3 in." +
+//     " 0: " + departments.marketing.jobs[0].title,
+//     " 1: " + departments.marketing.jobs[1].title,
+//     " 2: " + departments.marketing.jobs[2].title,
+//     " 3: " + departments.marketing.jobs[3].title);
 
-// opdracht 3b
+    // opdracht 3b en opdracht 3c
+
+// var userInputNumber = Number(userInput);
+//
+// console.log(departments.marketing.jobs[userInputNumber].title);
+//
+// switch (userInputNumber) {
+//     case 0:
+//         console.log("Je koos " + departments.marketing.jobs[0].title + ". Een uitdagende rol! " + departments.marketing.jobs[0].description);
+//         break;
+//     case 1:
+//         console.log("Je koos " + departments.marketing.jobs[1].title + ". Een uitdagende rol! " + departments.marketing.jobs[1].description);
+//         break;
+//     case 2:
+//         console.log("Je koos " + departments.marketing.jobs[2].title + ". Een uitdagende rol! " + departments.marketing.jobs[2].description);
+//         break;
+//     case 3:
+//         console.log("Je koos " + departments.marketing.jobs[3].title + ". Een uitdagende rol! " + departments.marketing.jobs[3].description);
+//         break;
+//     default:
+//         console.log("Ongeldige keuze. Probeer het opnieuw door de pagina te verversen.");
+// }
+
+    // opdracht 4a
+
+// switch (userInput) {
+//     case "marketing":
+//         console.log(userInput + " is een leuke afdeling om te werken. Er werken op dit moment " + departments[marketingDept].numberOfEmployees + " medewerkers.");
+//         break;
+//     case "sales":
+//         console.log(userInput + " is een leuke afdeling om te werken. Er werken op dit moment " + departments[salesDept].numberOfEmployees + " medewerkers.");
+//         break;
+//     case "customer-service":
+//         console.log(userInput + " is een leuke afdeling om te werken. Er werken op dit moment " + departments[csDept].numberOfEmployees + " medewerkers.");
+//         break;
+//     default:
+//         console.error("Ongeldige keuze. Probeer het opnieuw door de pagina te verversen.");
+// }
+
+    // opdracht 4b
+
+const userInput2 = prompt("Je koos " + userInput + ". Over welke functie wil je meer weten? Voer een getal tussen 0 en 3 in.\n 0: "  +
+    departments[userInput].jobs[0].title + "\n" +
+    " 1: " + departments[userInput].jobs[1].title + "\n" +
+    " 2: " + departments[userInput].jobs[2].title + "\n" +
+    " 3: " + departments[userInput].jobs[3].title + "\n",
+     "");
+
+console.log(userInput2);
+
+    //opdracht 4c
+
+var userInputNumber = Number(userInput2);
+
+switch (userInputNumber) {
+    case 0:
+        console.log("Je koos " + departments[userInput].jobs[userInputNumber].title + ". Een uitdagende rol! " + departments[userInput].jobs[userInputNumber].description);
+        break;
+    case 1:
+        console.log("Je koos " + departments[userInput].jobs[userInputNumber].title + ". Een uitdagende rol! " + departments[userInput].jobs[userInputNumber].description);
+        break;
+    case 2:
+        console.log("Je koos " + departments[userInput].jobs[userInputNumber].title + ". Een uitdagende rol! " + departments[userInput].jobs[userInputNumber].description);
+        break;
+    case 3:
+        console.log("Je koos " + departments[userInput].jobs[userInputNumber].title + ". Een uitdagende rol! " + departments[userInput].jobs[userInputNumber].description);
+        break;
+    default:
+        console.error("Ongeldige keuze. Probeer het opnieuw door de pagina te verversen.");
+        document.getElementById('error-message').textContent = "Ongeldige keuze. Probeer het opnieuw door de pagina te verversen.";
+}
+
+    // bonus
+    // opdracht 5a
+
+// document.getElementById('role-title').textContent = 'Lukas';
+// document.getElementById('role-description').textContent = 'lasagna';
+
+    // opdracht 5b (ingevoegd in de console.log()'s hierboven)
+
+document.getElementById('role-title').textContent = departments[userInput].jobs[userInputNumber].title;
+document.getElementById('department-description').textContent = departments[userInput].description;
+document.getElementById('role-description').textContent = departments[userInput].jobs[userInputNumber].description;
+
+    //opdracht 5c
+
+// hiervoor '\n' notaties toegevoegd in Strings bij opdracht 2a en 4b
